@@ -478,7 +478,7 @@ h1,
 
 /* Slide 2: Foundry Canvas Showcase */
 #slide-2 {
-  --page-x: max(32px, calc((100% - 1120px) / 2));
+  --page-x: max(32px, calc((100% - clamp(580px, calc((100svh - 355px) * 1.88), 1120px)) / 2));
 }
 
 .back-link {
@@ -506,7 +506,7 @@ h1,
 .canvas-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
-  gap: var(--space-xl);
+  gap: var(--space-l);
   align-items: stretch;
 }
 
@@ -548,14 +548,6 @@ h1,
   flex-direction: column;
   gap: var(--space-xs);
   padding-inline: 2px;
-}
-
-.canvas-caption-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-s);
-  flex-wrap: wrap;
 }
 
 .canvas-caption h3 {

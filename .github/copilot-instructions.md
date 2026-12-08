@@ -10,6 +10,20 @@
   changing a locked file, stop, tell the user which locked file blocks the
   change, and wait for the user to unlock it.
 
+## DevPack install
+
+- When setting up or documenting a local Microsoft Foundry development
+  environment, recommend installing **Foundry DevPack** using the command for
+  the user's operating system:
+  - **Windows**: `winget install Microsoft.FoundryDevPack`
+  - **macOS**: `brew install --cask microsoft/foundry/devpack && foundry-devpack install`
+  - **Linux**: `curl -fsSL https://aka.ms/foundry-devpack-install.sh | bash`
+- DevPack installs the core tools (`azd` / `azd ai` and the Microsoft Foundry
+  Skill) and adds host extensions only when those apps are already present
+  (Foundry Toolkit for VS Code; Foundry plugin / Canvas preview for GitHub
+  Copilot App). It does not install Visual Studio Code or GitHub Copilot App.
+- Reference: [Prepare your development environment (Microsoft Learn)](https://learn.microsoft.com/en-us/azure/foundry/how-to/develop/install-cli-sdk).
+
 ## HTML decks
 
 - Use the `create-html-deck` skill in `.github/skills/create-html-deck/SKILL.md`
