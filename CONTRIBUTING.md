@@ -12,19 +12,7 @@ Thank you for taking the time to improve the Microsoft Foundry Agent Service Sta
 ## Development Setup
 
 Install the prerequisites listed in the README, then work from the repository root.
-
-Common commands:
-
-```powershell
-azd up
-python -m src.main
-```
-
-To test the model deployment selector without writing azd environment values or deploying resources:
-
-```powershell
-.\hooks\preprovision.ps1 -Location eastus -NonInteractive -DryRun
-```
+Follow the README's Azure CLI instructions when deploying infrastructure.
 
 ## Making Changes
 

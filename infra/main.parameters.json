@@ -2,11 +2,67 @@
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
   "contentVersion": "1.0.0.0",
   "parameters": {
-    "foundryAccountName": {
-      "value": "${AZURE_FOUNDRY_ACCOUNT_NAME}"
+    "workloadName": {
+      "value": "cookbook"
     },
     "location": {
-      "value": "${AZURE_LOCATION}"
+      "value": "swedencentral"
+    },
+    "projectDisplayName": {
+      "value": "proj-cookbook"
+    },
+    "projectDescription": {
+      "value": "Microsoft Foundry cookbook project"
+    },
+    "modelDeploymentSku": {
+      "value": "GlobalStandard"
+    },
+    "versionUpgradeOption": {
+      "value": "OnceCurrentVersionExpired"
+    },
+    "routerMode": {
+      "value": "quality"
+    },
+    "modelDeployments": {
+      "value": [
+        {
+          "deploymentName": "text-embedding-3-large",
+          "modelFormat": "OpenAI",
+          "modelName": "text-embedding-3-large",
+          "modelVersion": "1",
+          "capacity": 10
+        },
+        {
+          "deploymentName": "gpt-5.4",
+          "modelFormat": "OpenAI",
+          "modelName": "gpt-5.4",
+          "modelVersion": "2026-03-05",
+          "capacity": 10
+        },
+        {
+          "deploymentName": "Microsoft-Decision-1.1",
+          "modelFormat": "Microsoft",
+          "modelName": "Microsoft-Decision-1.1",
+          "modelVersion": "1",
+          "capacity": 1
+        },
+        {
+          "deploymentName": "gpt-5.4-mini",
+          "modelFormat": "OpenAI",
+          "modelName": "gpt-5.4-mini",
+          "modelVersion": "2026-03-17",
+          "capacity": 10
+        }
+      ]
+    },
+    "modelRouter": {
+      "value": {
+        "deploymentName": "model-router",
+        "modelFormat": "OpenAI",
+        "modelName": "model-router",
+        "modelVersion": "2025-11-18",
+        "capacity": 10
+      }
     }
   }
 }

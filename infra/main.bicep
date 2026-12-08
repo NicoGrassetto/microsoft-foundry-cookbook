@@ -8,6 +8,7 @@
 //    2. A default Foundry *project* (child resource). Projects are where your
 //       agents, data, and connections live, and they are the unit used for
 //       access control, data isolation, and cost tracking.
+//    3. Model deployments and Foundry User access for the caller and project.
 //
 //  HOW TO READ THIS FILE (it is intentionally a teaching template)
 //    • Lines WITHOUT "//" in front of them are ACTIVE — they are deployed.
@@ -17,15 +18,15 @@
 //    • Every parameter, field, and resource has a plain-language comment above
 //      it explaining what it does in a demo / PoC / Pilot context.
 //
-//  We picked settings that are simplest and safest for a demo / PoC. Anything
-//  marked "Pilot/prod" is an opt-in you usually don't need just to show value.
+//  Model choices and capacities are supplied in main.parameters.json.
 // =============================================================================
+
+import { ModelDeployment } from './modules/model-deployments.bicep'
 
 // -----------------------------------------------------------------------------
 //  TARGET SCOPE
 //  Deploy these resources INTO an existing resource group (a folder that holds
-//  related Azure resources). This is the normal choice for an app-centric
-//  template; "azd up" creates/uses a resource group for you.
+//  related Azure resources).
 // -----------------------------------------------------------------------------
 targetScope = 'resourceGroup'
 
@@ -33,30 +34,70 @@ targetScope = 'resourceGroup'
 //  PARAMETERS  (the values you supply at deploy time)
 // =============================================================================
 
-// The name of the Foundry account. It must be globally unique-ish because it
-// becomes part of your endpoint URL (https://<name>.services.ai.azure.com).
-// We give it NO default on purpose, so "azd up" PROMPTS you for it the first
-// time and then remembers your answer for next time.
+// A short label used in the account and project names.
+@minLength(1)
+@maxLength(46)
+@description('Short lowercase workload label using letters, numbers, and hyphens.')
+param workloadName string
+
+// The account name becomes part of the endpoint URL. The stable suffix is
+// derived from the resource group ID to reduce collisions across deployments.
 @minLength(2)
 @maxLength(64)
-@description('Name of the Microsoft Foundry account. Becomes part of the endpoint URL. You will be prompted for this on "azd up".')
-param foundryAccountName string
+@description('Microsoft Foundry account name. Defaults to a workload name with a stable unique suffix.')
+param foundryAccountName string = 'aif-${workloadName}-${uniqueString(resourceGroup().id)}'
 
 // The Azure region the resources live in. Model availability differs per
-// region, so pick one that offers the models you want. "azd up" sets this from
-// the location you choose when you create the azd environment (AZURE_LOCATION).
+// region, so pick one that offers the models you want.
 @minLength(1)
-@description('Azure region to deploy into, e.g. eastus2. Chosen during "azd up".')
+@description('Azure region to deploy into, e.g. swedencentral.')
 param location string
 
-// The name of the default project created inside the account. Defaults to
-// "<account-name>-project" so it is always unique to this account. This is the
-// project your app talks to when it does not name one explicitly.
-// (No @maxLength here: the default is derived from the account name, which is
-// already length-limited, and pinning a max would conflict with that worst case.)
+// The project name is scoped to the Foundry account.
 @minLength(2)
-@description('Name of the default Foundry project (where agents live). Defaults to "<account>-project".')
-param defaultProjectName string = '${foundryAccountName}-project'
+@maxLength(64)
+@description('Name of the default Foundry project.')
+param defaultProjectName string = 'proj-${workloadName}'
+
+@description('Friendly project name shown in the Foundry portal.')
+param projectDisplayName string
+
+@description('Description shown in the Foundry portal.')
+param projectDescription string
+
+// Pass this at deployment time rather than checking a user ID into Git.
+@minLength(1)
+@description('Object ID of the signed-in user to grant Foundry User access.')
+param callerObjectId string
+
+@description('Model deployments other than the router.')
+param modelDeployments ModelDeployment[]
+
+@description('Model router deployment.')
+param modelRouter ModelDeployment
+
+@allowed([
+  'GlobalStandard'
+  'DataZoneStandard'
+])
+@description('Deployment type controlling where model requests may be processed.')
+param modelDeploymentSku string
+
+@allowed([
+  'OnceCurrentVersionExpired'
+  'OnceNewDefaultVersionAvailable'
+  'NoAutoUpgrade'
+])
+@description('When Azure may upgrade the selected model versions.')
+param versionUpgradeOption string
+
+@allowed([
+  'balanced'
+  'quality'
+  'cost'
+])
+@description('How the model router balances answer quality and cost.')
+param routerMode string
 
 // ---- OPTIONAL parameters (not configured — uncomment to use) ----------------
 
@@ -67,12 +108,6 @@ param defaultProjectName string = '${foundryAccountName}-project'
 //   env: 'demo'
 //   owner: 'you@example.com'
 // }
-
-// Object (principal) ID of the user or service principal that should be allowed
-// to call the account. Needed only if you enable the RBAC block near the bottom
-// (because we turn API keys OFF, callers must be granted a role instead).
-// @description('Object ID of the identity to grant data-plane access via RBAC. Leave empty to skip.')
-// param callerObjectId string = ''
 
 // =============================================================================
 //  RESOURCE: Microsoft Foundry account
@@ -161,8 +196,7 @@ resource foundry 'Microsoft.CognitiveServices/accounts@2026-03-15-preview' = {
     // Entra ID identity-based auth (DefaultAzureCredential in the Python code).
     // More secure — no secrets to leak. Consequence: the caller (you / CI / the
     // app's identity) must be granted an RBAC role on this account, e.g.
-    // "Azure AI Developer" or "Cognitive Services User" (see the RBAC block at
-    // the bottom). Set to false if you want quick key-based demos instead.
+    // "Foundry User" (see the RBAC block below).
     disableLocalAuth: true
 
     // ---- NOT configured (left here so you can switch them on later) ---------
@@ -312,70 +346,54 @@ resource project 'Microsoft.CognitiveServices/accounts/projects@2026-03-15-previ
 
   properties: {
     // Friendly name shown in the Foundry portal.
-    displayName: defaultProjectName
+    displayName: projectDisplayName
 
     // A short human-readable description of what this project is for.
-    description: 'Default project created by the Microsoft Foundry Starter Kit.'
+    description: projectDescription
   }
 }
 
 // =============================================================================
-//  OPTIONAL RESOURCE: model deployment (NOT configured — uncomment to use)
-// -----------------------------------------------------------------------------
-//  Your agents need a model to run. The Python code's MODEL_NAME defaults to
-//  "gpt-4.1", so deploying a model with that exact name makes the sample work
-//  end-to-end. "GlobalStandard" routes to Microsoft-managed global capacity and
-//  is the easiest SKU for demos. Raise 'capacity' (tokens-per-minute, in
-//  thousands) if you hit 429 rate limits during a live demo.
+//  MODEL DEPLOYMENTS
 // =============================================================================
-// resource gptModel 'Microsoft.CognitiveServices/accounts/deployments@2026-03-15-preview' = {
-//   parent: foundry
-//   name: 'gpt-4.1'
-//   sku: {
-//     name: 'GlobalStandard'
-//     capacity: 50
-//   }
-//   properties: {
-//     model: {
-//       format: 'OpenAI'
-//       name: 'gpt-4.1'
-//       version: '2025-04-14'
-//     }
-//   }
-// }
+module models './modules/model-deployments.bicep' = {
+  name: 'model-deployments'
+  params: {
+    accountName: foundry.name
+    modelDeployments: modelDeployments
+    modelRouter: modelRouter
+    skuName: modelDeploymentSku
+    versionUpgradeOption: versionUpgradeOption
+    routerMode: routerMode
+  }
+  dependsOn: [
+    project
+  ]
+}
 
 // =============================================================================
-//  OPTIONAL RESOURCE: RBAC role assignment (NOT configured — uncomment to use)
+//  RBAC: allow the caller and project identity to use the Foundry account
 // -----------------------------------------------------------------------------
-//  Because we set disableLocalAuth = true (no API keys), callers must be granted
-//  a role to use the account. This grants "Azure AI Developer" to the principal
-//  in the 'callerObjectId' parameter. Uncomment BOTH the 'callerObjectId'
-//  parameter near the top AND this block to use it.
+//  Foundry User was previously named Azure AI User; its role ID is unchanged.
 // =============================================================================
-// // Built-in role definition ID for "Azure AI Developer".
-// var azureAiDeveloperRoleId = '64702f94-c441-49e6-a78b-ef80e0188fee'
-// resource caller_rbac 'Microsoft.Authorization/roleAssignments@2022-04-01' = if (!empty(callerObjectId)) {
-//   scope: foundry
-//   // A stable, unique name for the assignment (deterministic GUID).
-//   name: guid(foundry.id, callerObjectId, azureAiDeveloperRoleId)
-//   properties: {
-//     roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', azureAiDeveloperRoleId)
-//     principalId: callerObjectId
-//     // 'User' for a person; use 'ServicePrincipal' for an app/CI identity.
-//     principalType: 'User'
-//   }
-// }
+module access './modules/role-assignments.bicep' = {
+  name: 'role-assignments'
+  params: {
+    accountName: foundry.name
+    callerObjectId: callerObjectId
+    projectPrincipalId: project.identity.principalId
+  }
+}
 
 // =============================================================================
-//  OUTPUTS  (values printed after deploy; with azd they become environment
-//  variables your app/.env can consume)
+//  OUTPUTS  (values printed after deployment)
 // =============================================================================
 
 // The project endpoint your Python app expects (AZURE_AI_PROJECT_ENDPOINT).
 // Built from the account subdomain + project name.
 output AZURE_AI_PROJECT_ENDPOINT string = 'https://${foundryAccountName}.services.ai.azure.com/api/projects/${defaultProjectName}'
 
-// The account name (azd remembers this so it does not re-prompt next time).
+// The account name.
 output AZURE_FOUNDRY_ACCOUNT_NAME string = foundry.name
 
 // The raw account endpoint (handy for non-project calls / debugging).
