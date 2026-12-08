@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An overview of Microsoft Foundry: core capabilities, enterprise controls, agent build spectrum, developer surfaces, evolution from classic Azure AI services, and next reads.">
+  <title>What is Microsoft Foundry? | Platform overview</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="foundry-icon-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fab99a" />
+        <stop offset="85%" stop-color="#a87cf2" />
+      </linearGradient>
+      <linearGradient id="foundry-viz-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#3bbaff" />
+        <stop offset="57%" stop-color="#f393eb" />
+        <stop offset="90%" stop-color="#8251ee" />
+      </linearGradient>
+      <linearGradient id="foundry-viz-vertical" x1="0%" y1="100%" x2="0%" y2="0%">
+        <stop offset="0%" stop-color="#8251ee" />
+        <stop offset="55%" stop-color="#3bbaff" />
+        <stop offset="100%" stop-color="#f393eb" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <header class="masthead">
+    <a class="brand" href="#slide-1" aria-label="Go to first slide">
+      <svg class="brand-mark" viewBox="0 0 20 20" aria-hidden="true">
+        <path d="M9.08 18a3 3 0 0 0 .67-1.24l3.4-12.75V4c.07-.2 0-.53-.31-.6-.36-.09-.55.09-.64.28a1 1 0 0 0-.02.07L8.78 16.5a2.02 2.02 0 0 1-3.65.56l-3.86-6.13a1.75 1.75 0 0 1 0-1.86L5.2 2.82C5.53 2.3 6.09 2 6.69 2h4.23a3 3 0 0 0-.67 1.24l-3.4 12.75V16c-.07.2 0 .53.31.6.36.09.55-.09.63-.28a1 1 0 0 0 .03-.07l3.4-12.76a2.01 2.01 0 0 1 3.64-.55l3.93 6.3c.29.47.29 1.05 0 1.52l-4 6.42c-.32.5-.88.82-1.48.82H9.08Z" />
+      </svg>
+      <span>Microsoft Foundry</span>
+    </a>
+    <span class="edition">Platform overview</span>
+    <span class="badge">Azure AI</span>
+  </header>
+
+  <main id="deck" aria-label="What is Microsoft Foundry presentation">
+    <section class="slide cover dot-grid" id="slide-1" aria-labelledby="title-1">
+      <div class="cover-copy">
+        <p class="eyebrow">01 · Platform overview</p>
+        <h1 id="title-1">What is <span class="gradient-text">Microsoft Foundry</span>?</h1>
+        <p class="lede">One Azure platform to build, run, and govern AI agents, models, and tools.</p>
+        <p class="support">Unifies agents, 10,000+ models, and toolboxes under a single Azure resource provider namespace with built-in observability, RBAC, networking, and policies.</p>
+        <div class="hero-actions">
+          <a class="pill-btn pill-primary" href="#slide-2">Explore platform</a>
+          <a class="pill-btn pill-outline" href="#slide-6">Developer surfaces</a>
+          <a class="pill-btn pill-outline" href="#slide-7">Evolution</a>
+        </div>
+        <p class="source-note">Based on Microsoft Learn · Accessed 08 December 2026</p>
+      </div>
+
+      <div class="hero-bezel" aria-label="Microsoft Foundry single resource unifying agents, models, and tools over enterprise controls">
+        <div class="hero-stage">
+          <div class="stage-header">
+            <span class="stage-dot" aria-hidden="true"></span>
+            <span>Single Foundry resource · Projects</span>
+          </div>
+          <div class="pillar-stack">
+            <div class="stage-node">
+              <svg class="icon icon-gradient" viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M13.58 2.38a3 3 0 0 0-2.16 0L7.96 3.7A1.5 1.5 0 0 0 7 5.1v1.1a4 4 0 0 1 1.94.23l3.46 1.34A2.5 2.5 0 0 1 14 10.1v4.78c0 .2-.03.4-.07.6l3.1-1.2c.59-.22.97-.78.97-1.4V5.1a1.5 1.5 0 0 0-.96-1.4l-3.46-1.33Zm1.87 2.15a.5.5 0 1 1 .35.94l-2.76 1.06a1.5 1.5 0 0 1-1.08 0L9.2 5.47a.5.5 0 0 1 .35-.94l2.77 1.07a.5.5 0 0 0 .36 0l2.77-1.07ZM6.42 7.38a3 3 0 0 1 2.16 0l3.46 1.33c.58.22.96.78.96 1.4v4.78a1.5 1.5 0 0 1-.96 1.4l-3.46 1.33a3 3 0 0 1-2.16 0l-3.46-1.33a1.5 1.5 0 0 1-.96-1.4V10.1c0-.62.38-1.18.96-1.4l3.46-1.33Zm4.67 2.91a.5.5 0 0 0-.64-.28L7.5 11.14 4.55 10a.5.5 0 1 0-.35.93L7 12.02v2.49a.5.5 0 0 0 1 0V12l2.8-1.07a.5.5 0 0 0 .3-.65Z" />
+              </svg>
+              <div>
+                <strong>Agents</strong>
+                <small>Prompt, voice-based, and Hosted agents</small>
+              </div>
+            </div>
+            <div class="stage-node">
+              <svg class="icon icon-gradient" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12.54 4.3c.32-.25.64-.44.93-.57.09 2.13 1.13 3.73 2.13 5.14l.27.38c1.08 1.52 2.01 2.82 2.11 4.54a6.86 6.86 0 0 1-1.33 4.83 5.43 5.43 0 0 1-4.4 1.88c-2.06 0-3.61-.53-4.7-1.42a5.83 5.83 0 0 1-1.98-3.87 5.56 5.56 0 0 1 .86-4l.32.6a2.2 2.2 0 0 0 2.9.96c1.3-.62 1.58-2.21 1.17-3.33a3.94 3.94 0 0 1-.11-2.7 5.32 5.32 0 0 1 1.83-2.45ZM6.16 9.31h-.01l-.01.02a1.94 1.94 0 0 0-.13.1c-.07.07-.18.16-.3.3-.24.24-.55.62-.83 1.12a7.06 7.06 0 0 0-.8 4.55c.27 2 1.1 3.67 2.53 4.83C8.02 21.4 9.94 22 12.25 22c2.39 0 4.3-.9 5.55-2.43a8.35 8.35 0 0 0 1.68-5.86c-.13-2.18-1.31-3.83-2.36-5.29l-.3-.42C15.68 6.4 14.78 4.9 15 2.83a.75.75 0 0 0-.75-.83c-.38 0-.82.12-1.24.3a6.82 6.82 0 0 0-3.72 3.96c-.49 1.4-.24 2.73.12 3.7.24.64-.02 1.27-.4 1.46a.7.7 0 0 1-.93-.31l-.81-1.54a.75.75 0 0 0-1.11-.25Z" />
+              </svg>
+              <div>
+                <strong>10,000+ Models</strong>
+                <small>Microsoft, OpenAI, Anthropic, Meta, and more</small>
+              </div>
+            </div>
+            <div class="stage-node">
+              <svg class="icon icon-gradient" viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M17 12v-1.5c0-.11-.03-.2-.07-.27a.37.37 0 0 0-.17-.15.87.87 0 0 0-.24-.06 2.08 2.08 0 0 0-.25-.02H16V5.12l.13-.24.17-.32.14-.32c.04-.1.06-.18.06-.24s-.03-.17-.07-.32a7.43 7.43 0 0 0-.34-1c-.05-.15-.1-.26-.11-.34a.57.57 0 0 0-.2-.25.47.47 0 0 0-.28-.09h-2c-.1 0-.2.04-.3.1a.46.46 0 0 0-.18.24 13.58 13.58 0 0 1-.3.86 43.7 43.7 0 0 0-.22.8c0 .07.02.16.06.25a7.72 7.72 0 0 0 .44.87V10h-.27c-.09 0-.18 0-.26.02a.72.72 0 0 0-.24.07.44.44 0 0 0-.17.14.48.48 0 0 0-.06.27V12h5Zm0 1h-5v2.55c0 .34.07.66.2.96a2.58 2.58 0 0 0 1.35 1.3 2.47 2.47 0 0 0 1.9 0c.3-.14.57-.31.8-.53.23-.22.41-.48.55-.77.13-.3.2-.62.2-.96V13ZM5.78 2.13c.14.09.22.24.22.41V6a1 1 0 0 0 2 0V2.54a.5.5 0 0 1 .69-.46 4.5 4.5 0 0 1 .31 8.2V16a2 2 0 1 1-4 0v-5.72a4.5 4.5 0 0 1 .31-8.2.5.5 0 0 1 .47.05Z" />
+              </svg>
+              <div>
+                <strong>Tools &amp; knowledge</strong>
+                <small>Foundry Toolbox, retrieval, and memory (preview)</small>
+              </div>
+            </div>
+          </div>
+          <div class="stage-foundation">
+            <svg class="icon icon-gradient" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M10.28 2.08a.5.5 0 0 0-.56 0 15.05 15.05 0 0 1-6.3 2.43A.5.5 0 0 0 3 5v4.5c0 3.9 2.3 6.73 6.82 8.47a.5.5 0 0 0 .36 0C14.69 16.23 17 13.39 17 9.5V5a.5.5 0 0 0-.43-.5 15.05 15.05 0 0 1-6.3-2.42Zm3.57 5.77-4 4a.5.5 0 0 1-.7 0l-2-2a.5.5 0 1 1 .7-.7l1.65 1.64 3.65-3.64a.5.5 0 0 1 .7.7Z" />
+            </svg>
+            <span>Entra ID · RBAC · Networking · Policies · Observability</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-2" aria-labelledby="title-2">
+      <div class="slide-head">
+        <p class="eyebrow">02 · What you can build</p>
+        <h2 id="title-2">Three core building blocks. <span class="muted">One platform.</span></h2>
+      </div>
+      <div class="editorial-grid cols-3">
+        <article class="editorial-item">
+          <svg class="icon icon-gradient" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M13.58 2.38a3 3 0 0 0-2.16 0L7.96 3.7A1.5 1.5 0 0 0 7 5.1v1.1a4 4 0 0 1 1.94.23l3.46 1.34A2.5 2.5 0 0 1 14 10.1v4.78c0 .2-.03.4-.07.6l3.1-1.2c.59-.22.97-.78.97-1.4V5.1a1.5 1.5 0 0 0-.96-1.4l-3.46-1.33Zm1.87 2.15a.5.5 0 1 1 .35.94l-2.76 1.06a1.5 1.5 0 0 1-1.08 0L9.2 5.47a.5.5 0 0 1 .35-.94l2.77 1.07a.5.5 0 0 0 .36 0l2.77-1.07ZM6.42 7.38a3 3 0 0 1 2.16 0l3.46 1.33c.58.22.96.78.96 1.4v4.78a1.5 1.5 0 0 1-.96 1.4l-3.46 1.33a3 3 0 0 1-2.16 0l-3.46-1.33a1.5 1.5 0 0 1-.96-1.4V10.1c0-.62.38-1.18.96-1.4l3.46-1.33Zm4.67 2.91a.5.5 0 0 0-.64-.28L7.5 11.14 4.55 10a.5.5 0 1 0-.35.93L7 12.02v2.49a.5.5 0 0 0 1 0V12l2.8-1.07a.5.5 0 0 0 .3-.65Z" />
+          </svg>
+          <div>
+            <h3>Agents</h3>
+            <p>Build declarative prompt agents and managed voice-based prompt agents in the portal or SDK, or deploy hosted agents that run your own code via Foundry Agent Service.</p>
+          </div>
+        </article>
+        <article class="editorial-item">
+          <svg class="icon icon-gradient" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.54 4.3c.32-.25.64-.44.93-.57.09 2.13 1.13 3.73 2.13 5.14l.27.38c1.08 1.52 2.01 2.82 2.11 4.54a6.86 6.86 0 0 1-1.33 4.83 5.43 5.43 0 0 1-4.4 1.88c-2.06 0-3.61-.53-4.7-1.42a5.83 5.83 0 0 1-1.98-3.87 5.56 5.56 0 0 1 .86-4l.32.6a2.2 2.2 0 0 0 2.9.96c1.3-.62 1.58-2.21 1.17-3.33a3.94 3.94 0 0 1-.11-2.7 5.32 5.32 0 0 1 1.83-2.45ZM6.16 9.31h-.01l-.01.02a1.94 1.94 0 0 0-.13.1c-.07.07-.18.16-.3.3-.24.24-.55.62-.83 1.12a7.06 7.06 0 0 0-.8 4.55c.27 2 1.1 3.67 2.53 4.83C8.02 21.4 9.94 22 12.25 22c2.39 0 4.3-.9 5.55-2.43a8.35 8.35 0 0 0 1.68-5.86c-.13-2.18-1.31-3.83-2.36-5.29l-.3-.42C15.68 6.4 14.78 4.9 15 2.83a.75.75 0 0 0-.75-.83c-.38 0-.82.12-1.24.3a6.82 6.82 0 0 0-3.72 3.96c-.49 1.4-.24 2.73.12 3.7.24.64-.02 1.27-.4 1.46a.7.7 0 0 1-.93-.31l-.81-1.54a.75.75 0 0 0-1.11-.25Z" />
+          </svg>
+          <div>
+            <h3>Models</h3>
+            <p>Access more than <strong>10,000 models</strong> from Microsoft, OpenAI, Anthropic, Meta, and others through the Foundry Models catalog.</p>
+          </div>
+        </article>
+        <article class="editorial-item">
+          <svg class="icon icon-gradient" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M17 12v-1.5c0-.11-.03-.2-.07-.27a.37.37 0 0 0-.17-.15.87.87 0 0 0-.24-.06 2.08 2.08 0 0 0-.25-.02H16V5.12l.13-.24.17-.32.14-.32c.04-.1.06-.18.06-.24s-.03-.17-.07-.32a7.43 7.43 0 0 0-.34-1c-.05-.15-.1-.26-.11-.34a.57.57 0 0 0-.2-.25.47.47 0 0 0-.28-.09h-2c-.1 0-.2.04-.3.1a.46.46 0 0 0-.18.24 13.58 13.58 0 0 1-.3.86 43.7 43.7 0 0 0-.22.8c0 .07.02.16.06.25a7.72 7.72 0 0 0 .44.87V10h-.27c-.09 0-.18 0-.26.02a.72.72 0 0 0-.24.07.44.44 0 0 0-.17.14.48.48 0 0 0-.06.27V12h5Zm0 1h-5v2.55c0 .34.07.66.2.96a2.58 2.58 0 0 0 1.35 1.3 2.47 2.47 0 0 0 1.9 0c.3-.14.57-.31.8-.53.23-.22.41-.48.55-.77.13-.3.2-.62.2-.96V13ZM5.78 2.13c.14.09.22.24.22.41V6a1 1 0 0 0 2 0V2.54a.5.5 0 0 1 .69-.46 4.5 4.5 0 0 1 .31 8.2V16a2 2 0 1 1-4 0v-5.72a4.5 4.5 0 0 1 .31-8.2.5.5 0 0 1 .47.05Z" />
+          </svg>
+          <div>
+            <h3>Tools &amp; knowledge</h3>
+            <p>Extend agents with built-in tools, retrieval, and memory <em>(preview)</em> using a <strong>Foundry Toolbox</strong>.</p>
+          </div>
+        </article>
+      </div>
+      <div class="callout">
+        <strong>Voice-based prompt agents</strong>
+        <p>Configure a model, instructions, audio settings, optional greeting, and tools, then connect through <strong>Voice Live</strong>. Foundry manages the agent lifecycle and voice orchestration so you do not host that infrastructure yourself.</p>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-3" aria-labelledby="title-3">
+      <div class="slide-head">
+        <p class="eyebrow">03 · Enterprise-ready platform</p>
+        <h2 id="title-3">Built-in control for every project.</h2>
+      </div>
+      <ul class="stats-grid" aria-label="Microsoft Foundry platform scale highlights">
+        <li class="stat-item">
+          <svg class="stat-viz" viewBox="0 0 88 38" aria-hidden="true">
+            <rect x="8" y="24" width="8" height="12" rx="2" fill="#424242" />
+            <rect x="24" y="18" width="8" height="18" rx="2" fill="#424242" />
+            <rect x="40" y="12" width="8" height="24" rx="2" fill="url(#foundry-viz-vertical)" />
+            <rect x="56" y="7" width="8" height="29" rx="2" fill="url(#foundry-viz-vertical)" />
+            <rect x="72" y="3" width="8" height="33" rx="2" fill="url(#foundry-viz-vertical)" />
+          </svg>
+          <strong class="stat-value">10,000+</strong>
+          <span class="stat-label">Catalog models</span>
+        </li>
+        <li class="stat-item">
+          <svg class="stat-viz" viewBox="0 0 88 38" aria-hidden="true">
+            <path d="M12 32 A 32 24 0 0 1 76 32" fill="none" stroke="#424242" stroke-width="5" stroke-linecap="round" />
+            <path d="M12 32 A 32 24 0 0 1 66 15" fill="none" stroke="url(#foundry-viz-gradient)" stroke-width="5" stroke-linecap="round" />
+            <circle cx="66" cy="15" r="3.5" fill="#ffffff" />
+          </svg>
+          <strong class="stat-value">5</strong>
+          <span class="stat-label">Developer surfaces</span>
+        </li>
+        <li class="stat-item">
+          <svg class="stat-viz" viewBox="0 0 88 38" aria-hidden="true">
+            <path d="M8 31 L30 24 L54 18 L78 7" fill="none" stroke="url(#foundry-viz-gradient)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="78" cy="7" r="3.5" fill="#ffffff" />
+          </svg>
+          <strong class="stat-value">1</strong>
+          <span class="stat-label">Azure resource namespace</span>
+        </li>
+      </ul>
+      <div class="cards three">
+        <article class="surface-card">
+          <div class="card-head">
+            <svg class="icon icon-gradient" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M5 13a3 3 0 1 1 2.96-3.5H9.5v-3c0-.83.67-1.5 1.5-1.5h1.04a3 3 0 1 1 0 1H11a.5.5 0 0 0-.5.5v7c0 .28.22.5.5.5h1.04a3 3 0 1 1 0 1H11a1.5 1.5 0 0 1-1.5-1.5v-3H7.96A3 3 0 0 1 5 13Z" />
+            </svg>
+            <h3>Observability</h3>
+          </div>
+          <p>Trace and evaluate agents and models, and monitor them with built-in dashboards <em>(preview)</em>.</p>
+          <p class="card-detail">Inspect runtime behavior alongside quality and safety evaluations.</p>
+        </article>
+        <article class="surface-card">
+          <div class="card-head">
+            <svg class="icon icon-gradient" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M10.28 2.08a.5.5 0 0 0-.56 0 15.05 15.05 0 0 1-6.3 2.43A.5.5 0 0 0 3 5v4.5c0 3.9 2.3 6.73 6.82 8.47a.5.5 0 0 0 .36 0C14.69 16.23 17 13.39 17 9.5V5a.5.5 0 0 0-.43-.5 15.05 15.05 0 0 1-6.3-2.42Zm3.57 5.77-4 4a.5.5 0 0 1-.7 0l-2-2a.5.5 0 1 1 .7-.7l1.65 1.64 3.65-3.64a.5.5 0 0 1 .7.7Z" />
+            </svg>
+            <h3>Governance &amp; security</h3>
+          </div>
+          <p>Apply Microsoft Entra identity, role-based access control, content filters, network isolation, and Azure Policy.</p>
+          <p class="card-detail">Enforced through the Foundry control plane across projects.</p>
+        </article>
+        <article class="surface-card">
+          <div class="card-head">
+            <svg class="icon icon-gradient" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M1 8a4 4 0 0 1 4-4h6a4 4 0 0 1 0 8H9.75a.75.75 0 0 1 0-1.5H11a2.5 2.5 0 0 0 0-5H5a2.5 2.5 0 0 0-.74 4.89c-.15.47-.25.97-.26 1.48A4 4 0 0 1 1 8Zm15 .13c-.01.51-.1 1.01-.26 1.48A2.5 2.5 0 0 1 15 14.5H9a2.5 2.5 0 0 1 0-5h1.25a.75.75 0 0 0 0-1.5H9a4 4 0 1 0 0 8h6a4 4 0 0 0 1-7.87Z" />
+            </svg>
+            <h3>One management plane</h3>
+          </div>
+          <p>Manage agents, models, and tools as a single Azure resource with unified access control, networking, and policies.</p>
+          <p class="card-detail">Customizable enterprise setup configurations per environment.</p>
+        </article>
+      </div>
+      <p class="footnote">Some platform capabilities remain in preview. Check current availability in the <a href="https://learn.microsoft.com/en-us/azure/foundry/concepts/general-availability">Microsoft Foundry general availability overview</a>.</p>
+    </section>
+
+    <section class="slide" id="slide-4" aria-labelledby="title-4">
+      <div class="slide-head">
+        <p class="eyebrow">04 · Start by building an agent</p>
+        <h2 id="title-4">Choose your level of control: <span class="gradient-text">declarative to full code</span>.</h2>
+        <p class="support">Most Foundry projects center on an agent — a model paired with instructions and tools that reasons over a request and takes action.</p>
+      </div>
+      <div class="cards two">
+        <article class="surface-card">
+          <div class="card-top">
+            <span class="tag-pill">Least to manage · Declarative</span>
+            <svg class="icon icon-gradient" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M7.5 2c.28 0 .5.22.5.5v2a.5.5 0 0 1-1 0v-2c0-.28.22-.5.5-.5ZM3.61 3.61c.2-.2.51-.2.7 0l1.42 1.42a.5.5 0 1 1-.7.7L3.6 4.32a.5.5 0 0 1 0-.7Zm7.78 0c.2.2.2.51 0 .7L9.97 5.74a.5.5 0 1 1-.7-.7l1.41-1.42c.2-.2.51-.2.7 0ZM2 7.5c0-.28.22-.5.5-.5h2a.5.5 0 0 1 0 1h-2a.5.5 0 0 1-.5-.5Zm5.5.53v9.26c0 .45.54.67.85.36l2.56-2.56a2 2 0 0 1 1.42-.59h3.23a.5.5 0 0 0 .31-.9L8.31 7.65a.5.5 0 0 0-.81.4Z" />
+            </svg>
+          </div>
+          <h3>Prompt agent &amp; voice-based prompt agent</h3>
+          <p>Specify instructions, choose a model, and attach tools in the Foundry portal or with the SDK. Foundry hosts and runs the agent with no application code or containers to maintain.</p>
+          <p class="card-detail">Add real-time spoken interaction with a <strong>voice-based prompt agent</strong> connected over Voice Live.</p>
+        </article>
+        <article class="surface-card">
+          <div class="card-top">
+            <span class="tag-pill">Most control · Full code</span>
+            <svg class="icon icon-gradient" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M9.08 18a3 3 0 0 0 .67-1.24l3.4-12.75V4c.07-.2 0-.53-.31-.6-.36-.09-.55.09-.64.28a1 1 0 0 0-.02.07L8.78 16.5a2.02 2.02 0 0 1-3.65.56l-3.86-6.13a1.75 1.75 0 0 1 0-1.86L5.2 2.82C5.53 2.3 6.09 2 6.69 2h4.23a3 3 0 0 0-.67 1.24l-3.4 12.75V16c-.07.2 0 .53.31.6.36.09.55-.09.63-.28a1 1 0 0 0 .03-.07l3.4-12.76a2.01 2.01 0 0 1 3.64-.55l3.93 6.3c.29.47.29 1.05 0 1.52l-4 6.42c-.32.5-.88.82-1.48.82H9.08Z" />
+            </svg>
+          </div>
+          <h3>Hosted agent</h3>
+          <p>Bring your own code or framework — such as Microsoft Agent Framework, LangChain and LangGraph, or Semantic Kernel — and package it as a container.</p>
+          <p class="card-detail">Foundry runs the container with a managed endpoint, scaling, identity, and observability.</p>
+        </article>
+      </div>
+      <div class="callout">
+        <strong>Start simple, move to code as needs grow</strong>
+        <p>Not building an agent yet? If you only need to send prompts to a model with no tools or orchestration, start with a single <a href="https://learn.microsoft.com/en-us/azure/foundry/quickstarts/get-started-code">model call</a>.</p>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-5" aria-labelledby="title-5">
+      <div class="slide-head">
+        <p class="eyebrow">05 · Recommended path for new developers</p>
+        <h2 id="title-5">From zero to a working integration.</h2>
+      </div>
+      <ol class="path-list">
+        <li>
+          <span class="step-index">01</span>
+          <div>
+            <h3>Make your first model call</h3>
+            <p>Set up your environment and send a prompt with the <a href="https://learn.microsoft.com/en-us/azure/foundry/quickstarts/get-started-code">build with models and agents quickstart</a>.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-index">02</span>
+          <div>
+            <h3>Set up your developer environment</h3>
+            <p>Install the CLI and SDK to build in code via <a href="https://learn.microsoft.com/en-us/azure/foundry/how-to/develop/install-cli-sdk">Set up your developer environment</a>.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-index">03</span>
+          <div>
+            <h3>Choose a model</h3>
+            <p>Browse the catalog and compare capabilities in the <a href="https://learn.microsoft.com/en-us/azure/foundry/concepts/foundry-models-overview">Foundry Models overview</a>.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-index">04</span>
+          <div>
+            <h3>Build your first agent</h3>
+            <p>Start declaratively with a <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent">prompt agent</a>, or go straight to a <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent">Hosted agent</a> to run your own code.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-index">05</span>
+          <div>
+            <h3>Add tools and knowledge</h3>
+            <p>Extend your agent with tools, retrieval, and memory <em>(preview)</em> using a <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/toolbox-overview">Foundry Toolbox</a> — the recommended way to attach tools.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="slide" id="slide-6" aria-labelledby="title-6">
+      <div class="slide-head">
+        <p class="eyebrow">06 · Choose your developer surface</p>
+        <h2 id="title-6">Five surfaces built to work together.</h2>
+        <p class="support">Many developers combine surfaces — for example, prototyping in the portal and then moving to code.</p>
+      </div>
+      <div class="table-card">
+        <div class="table-wrap">
+          <table>
+            <caption class="sr-only">Microsoft Foundry developer surfaces, best use cases, and starting links</caption>
+            <thead>
+              <tr>
+                <th scope="col">Surface</th>
+                <th scope="col">Best for</th>
+                <th scope="col">Start here</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">
+                  <span class="surface-name">
+                    <svg class="icon icon-gradient" viewBox="0 0 20 20" aria-hidden="true">
+                      <path d="M7.5 2c.28 0 .5.22.5.5v2a.5.5 0 0 1-1 0v-2c0-.28.22-.5.5-.5ZM3.61 3.61c.2-.2.51-.2.7 0l1.42 1.42a.5.5 0 1 1-.7.7L3.6 4.32a.5.5 0 0 1 0-.7Zm7.78 0c.2.2.2.51 0 .7L9.97 5.74a.5.5 0 1 1-.7-.7l1.41-1.42c.2-.2.51-.2.7 0ZM2 7.5c0-.28.22-.5.5-.5h2a.5.5 0 0 1 0 1h-2a.5.5 0 0 1-.5-.5Zm5.5.53v9.26c0 .45.54.67.85.36l2.56-2.56a2 2 0 0 1 1.42-.59h3.23a.5.5 0 0 0 .31-.9L8.31 7.65a.5.5 0 0 0-.81.4Z" />
+                    </svg>
+                    <span>Foundry portal</span>
+                  </span>
+                </th>
+                <td>Exploring models, prototyping prompts, and building prompt agents without writing code.</td>
+                <td>
+                  <a class="ext-link" href="https://learn.microsoft.com/en-us/azure/foundry/concepts/concept-playgrounds">
+                    <span>Playgrounds and quick evaluation</span>
+                    <svg class="icon icon-sm" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4a2 2 0 0 0-2 2v8c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2v-2.5a.5.5 0 0 1 1 0V14a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h2.5a.5.5 0 0 1 0 1H6Zm5-.5c0-.28.22-.5.5-.5h5c.28 0 .5.22.5.5v5a.5.5 0 0 1-1 0V4.7l-4.15 4.15a.5.5 0 0 1-.7-.7L15.29 4H11.5a.5.5 0 0 1-.5-.5Z" /></svg>
+                  </a>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <span class="surface-name">
+                    <svg class="icon icon-gradient" viewBox="0 0 20 20" aria-hidden="true">
+                      <path d="M9.08 18a3 3 0 0 0 .67-1.24l3.4-12.75V4c.07-.2 0-.53-.31-.6-.36-.09-.55.09-.64.28a1 1 0 0 0-.02.07L8.78 16.5a2.02 2.02 0 0 1-3.65.56l-3.86-6.13a1.75 1.75 0 0 1 0-1.86L5.2 2.82C5.53 2.3 6.09 2 6.69 2h4.23a3 3 0 0 0-.67 1.24l-3.4 12.75V16c-.07.2 0 .53.31.6.36.09.55-.09.63-.28a1 1 0 0 0 .03-.07l3.4-12.76a2.01 2.01 0 0 1 3.64-.55l3.93 6.3c.29.47.29 1.05 0 1.52l-4 6.42c-.32.5-.88.82-1.48.82H9.08Z" />
+                    </svg>
+                    <span>SDKs</span>
+                  </span>
+                </th>
+                <td>Building applications in Python, C#, JavaScript, or Java.</td>
+                <td>
+                  <a class="ext-link" href="https://learn.microsoft.com/en-us/azure/foundry/how-to/develop/sdk-overview">
+                    <span>Microsoft Foundry SDKs</span>
+                    <svg class="icon icon-sm" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4a2 2 0 0 0-2 2v8c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2v-2.5a.5.5 0 0 1 1 0V14a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h2.5a.5.5 0 0 1 0 1H6Zm5-.5c0-.28.22-.5.5-.5h5c.28 0 .5.22.5.5v5a.5.5 0 0 1-1 0V4.7l-4.15 4.15a.5.5 0 0 1-.7-.7L15.29 4H11.5a.5.5 0 0 1-.5-.5Z" /></svg>
+                  </a>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <span class="surface-name">
+                    <svg class="icon icon-gradient" viewBox="0 0 20 20" aria-hidden="true">
+                      <path d="M17 12v-1.5c0-.11-.03-.2-.07-.27a.37.37 0 0 0-.17-.15.87.87 0 0 0-.24-.06 2.08 2.08 0 0 0-.25-.02H16V5.12l.13-.24.17-.32.14-.32c.04-.1.06-.18.06-.24s-.03-.17-.07-.32a7.43 7.43 0 0 0-.34-1c-.05-.15-.1-.26-.11-.34a.57.57 0 0 0-.2-.25.47.47 0 0 0-.28-.09h-2c-.1 0-.2.04-.3.1a.46.46 0 0 0-.18.24 13.58 13.58 0 0 1-.3.86 43.7 43.7 0 0 0-.22.8c0 .07.02.16.06.25a7.72 7.72 0 0 0 .44.87V10h-.27c-.09 0-.18 0-.26.02a.72.72 0 0 0-.24.07.44.44 0 0 0-.17.14.48.48 0 0 0-.06.27V12h5Zm0 1h-5v2.55c0 .34.07.66.2.96a2.58 2.58 0 0 0 1.35 1.3 2.47 2.47 0 0 0 1.9 0c.3-.14.57-.31.8-.53.23-.22.41-.48.55-.77.13-.3.2-.62.2-.96V13ZM5.78 2.13c.14.09.22.24.22.41V6a1 1 0 0 0 2 0V2.54a.5.5 0 0 1 .69-.46 4.5 4.5 0 0 1 .31 8.2V16a2 2 0 1 1-4 0v-5.72a4.5 4.5 0 0 1 .31-8.2.5.5 0 0 1 .47.05Z" />
+                    </svg>
+                    <span>Azure Developer CLI (azd)</span>
+                  </span>
+                </th>
+                <td>Scaffolding, running, testing, and deploying Hosted agent projects from the command line.</td>
+                <td>
+                  <a class="ext-link" href="https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/cli-agent-development">
+                    <span>Develop agents with azd</span>
+                    <svg class="icon icon-sm" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4a2 2 0 0 0-2 2v8c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2v-2.5a.5.5 0 0 1 1 0V14a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h2.5a.5.5 0 0 1 0 1H6Zm5-.5c0-.28.22-.5.5-.5h5c.28 0 .5.22.5.5v5a.5.5 0 0 1-1 0V4.7l-4.15 4.15a.5.5 0 0 1-.7-.7L15.29 4H11.5a.5.5 0 0 1-.5-.5Z" /></svg>
+                  </a>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <span class="surface-name">
+                    <svg class="icon icon-gradient" viewBox="0 0 20 20" aria-hidden="true">
+                      <path d="M13.58 2.38a3 3 0 0 0-2.16 0L7.96 3.7A1.5 1.5 0 0 0 7 5.1v1.1a4 4 0 0 1 1.94.23l3.46 1.34A2.5 2.5 0 0 1 14 10.1v4.78c0 .2-.03.4-.07.6l3.1-1.2c.59-.22.97-.78.97-1.4V5.1a1.5 1.5 0 0 0-.96-1.4l-3.46-1.33Zm1.87 2.15a.5.5 0 1 1 .35.94l-2.76 1.06a1.5 1.5 0 0 1-1.08 0L9.2 5.47a.5.5 0 0 1 .35-.94l2.77 1.07a.5.5 0 0 0 .36 0l2.77-1.07ZM6.42 7.38a3 3 0 0 1 2.16 0l3.46 1.33c.58.22.96.78.96 1.4v4.78a1.5 1.5 0 0 1-.96 1.4l-3.46 1.33a3 3 0 0 1-2.16 0l-3.46-1.33a1.5 1.5 0 0 1-.96-1.4V10.1c0-.62.38-1.18.96-1.4l3.46-1.33Zm4.67 2.91a.5.5 0 0 0-.64-.28L7.5 11.14 4.55 10a.5.5 0 1 0-.35.93L7 12.02v2.49a.5.5 0 0 0 1 0V12l2.8-1.07a.5.5 0 0 0 .3-.65Z" />
+                    </svg>
+                    <span>Visual Studio Code</span>
+                  </span>
+                </th>
+                <td>Building and debugging agents in your editor with the Foundry extension.</td>
+                <td>
+                  <a class="ext-link" href="https://learn.microsoft.com/en-us/azure/foundry/how-to/develop/get-started-projects-visual-studio-code">
+                    <span>Work in VS Code</span>
+                    <svg class="icon icon-sm" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4a2 2 0 0 0-2 2v8c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2v-2.5a.5.5 0 0 1 1 0V14a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h2.5a.5.5 0 0 1 0 1H6Zm5-.5c0-.28.22-.5.5-.5h5c.28 0 .5.22.5.5v5a.5.5 0 0 1-1 0V4.7l-4.15 4.15a.5.5 0 0 1-.7-.7L15.29 4H11.5a.5.5 0 0 1-.5-.5Z" /></svg>
+                  </a>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <span class="surface-name">
+                    <svg class="icon icon-gradient" viewBox="0 0 20 20" aria-hidden="true">
+                      <path d="M17.78 3.28a.75.75 0 0 0-1.06-1.06l-2.45 2.45a4.04 4.04 0 0 0-5.12.48l-.3.3a1.49 1.49 0 0 0 0 2.1l3.6 3.6c.58.59 1.52.59 2.1 0l.3-.3a4.04 4.04 0 0 0 .48-5.12l2.45-2.45ZM7.55 8.85a1.49 1.49 0 0 0-2.1 0l-.3.3a4.04 4.04 0 0 0-.48 5.12l-2.45 2.45a.75.75 0 1 0 1.06 1.06l2.45-2.45a4.04 4.04 0 0 0 5.12-.48l.3-.3c.59-.58.59-1.52 0-2.1l-3.6-3.6Z" />
+                    </svg>
+                    <span>Coding agents and MCP</span>
+                  </span>
+                </th>
+                <td>Driving Foundry from coding agents (for example, GitHub Copilot or Claude Code) with the Foundry Skill and MCP server.</td>
+                <td>
+                  <a class="ext-link" href="https://learn.microsoft.com/en-us/azure/foundry/how-to/develop/use-microsoft-foundry-skill">
+                    <span>Use the Microsoft Foundry Skill</span>
+                    <svg class="icon icon-sm" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4a2 2 0 0 0-2 2v8c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2v-2.5a.5.5 0 0 1 1 0V14a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h2.5a.5.5 0 0 1 0 1H6Zm5-.5c0-.28.22-.5.5-.5h5c.28 0 .5.22.5.5v5a.5.5 0 0 1-1 0V4.7l-4.15 4.15a.5.5 0 0 1-.7-.7L15.29 4H11.5a.5.5 0 0 1-.5-.5Z" /></svg>
+                  </a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-7" aria-labelledby="title-7">
+      <div class="slide-head">
+        <p class="eyebrow">07 · Evolution of Foundry</p>
+        <h2 id="title-7">From separate Azure AI services to one platform.</h2>
+        <p class="support">Previous concepts and their current equivalents. Transition guide: <a href="https://learn.microsoft.com/en-us/azure/foundry/how-to/navigate-from-classic">Navigate from classic to the new experience</a>.</p>
+      </div>
+      <div class="table-card">
+        <div class="table-wrap">
+          <table class="evolution-table">
+            <caption class="sr-only">Evolution of Microsoft Foundry: previous concepts and current equivalents</caption>
+            <thead>
+              <tr>
+                <th scope="col">Dimension</th>
+                <th scope="col">Previous</th>
+                <th scope="col">Current</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Brand</th>
+                <td class="prev-col">Azure AI Studio / Azure AI Foundry</td>
+                <td class="curr-col">Microsoft Foundry</td>
+              </tr>
+              <tr>
+                <th scope="row">Brand</th>
+                <td class="prev-col">Azure AI Services</td>
+                <td class="curr-col">Foundry Tools</td>
+              </tr>
+              <tr>
+                <th scope="row">Portal</th>
+                <td class="prev-col"><a href="https://learn.microsoft.com/en-us/azure/foundry-classic/">Foundry (classic)</a></td>
+                <td class="curr-col"><a href="https://learn.microsoft.com/en-us/azure/foundry">Foundry</a></td>
+              </tr>
+              <tr>
+                <th scope="row">Agent API</th>
+                <td class="prev-col">Assistants API (Agents v0.5/v1)</td>
+                <td class="curr-col">Responses API (Agents v2)</td>
+              </tr>
+              <tr>
+                <th scope="row">API versioning</th>
+                <td class="prev-col">Monthly <code>api-version</code> params</td>
+                <td class="curr-col">v1 stable routes (<code>/openai/v1/</code>)</td>
+              </tr>
+              <tr>
+                <th scope="row">Resource model</th>
+                <td class="prev-col">Hub + Azure OpenAI + Azure AI Services</td>
+                <td class="curr-col">Foundry resource (single, with projects)</td>
+              </tr>
+              <tr>
+                <th scope="row">SDKs &amp; endpoints</th>
+                <td class="prev-col">Multiple packages (<code>azure-ai-inference</code>, <code>azure-ai-generative</code>, <code>azure-ai-ml</code>, <code>AzureOpenAI()</code>) against 5+ endpoints</td>
+                <td class="curr-col">Unified project client (<code>azure-ai-projects</code> 2.x) + <code>OpenAI()</code> against one project endpoint</td>
+              </tr>
+              <tr>
+                <th scope="row">Terminology</th>
+                <td class="prev-col">Threads, Messages, Runs, Assistants</td>
+                <td class="curr-col">Conversations, Items, Responses, Agent Versions</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-8" aria-labelledby="title-8">
+      <div class="slide-head">
+        <p class="eyebrow">08 · Transitioning existing workloads</p>
+        <h2 id="title-8">Coming from Azure OpenAI or hub-based projects?</h2>
+      </div>
+      <div class="cards two">
+        <article class="surface-card">
+          <div class="card-top">
+            <span class="tag-pill">In-place upgrade</span>
+            <svg class="icon icon-gradient" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M1 8a4 4 0 0 1 4-4h6a4 4 0 0 1 0 8H9.75a.75.75 0 0 1 0-1.5H11a2.5 2.5 0 0 0 0-5H5a2.5 2.5 0 0 0-.74 4.89c-.15.47-.25.97-.26 1.48A4 4 0 0 1 1 8Zm15 .13c-.01.51-.1 1.01-.26 1.48A2.5 2.5 0 0 1 15 14.5H9a2.5 2.5 0 0 1 0-5h1.25a.75.75 0 0 0 0-1.5H9a4 4 0 1 0 0 8h6a4 4 0 0 0 1-7.87Z" />
+            </svg>
+          </div>
+          <h3>Upgrade Azure OpenAI resources</h3>
+          <p>Upgrade your existing Azure OpenAI resource to a Microsoft Foundry resource while preserving your endpoint, API keys, and existing state.</p>
+          <p class="card-detail">
+            <a class="ext-link" href="https://learn.microsoft.com/en-us/azure/foundry/how-to/upgrade-azure-openai">
+              <span>Upgrade your Azure OpenAI resource</span>
+              <svg class="icon icon-sm" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4a2 2 0 0 0-2 2v8c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2v-2.5a.5.5 0 0 1 1 0V14a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h2.5a.5.5 0 0 1 0 1H6Zm5-.5c0-.28.22-.5.5-.5h5c.28 0 .5.22.5.5v5a.5.5 0 0 1-1 0V4.7l-4.15 4.15a.5.5 0 0 1-.7-.7L15.29 4H11.5a.5.5 0 0 1-.5-.5Z" /></svg>
+            </a>
+          </p>
+        </article>
+        <article class="surface-card">
+          <div class="card-top">
+            <span class="tag-pill">Classic projects</span>
+            <svg class="icon icon-gradient" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M5 13a3 3 0 1 1 2.96-3.5H9.5v-3c0-.83.67-1.5 1.5-1.5h1.04a3 3 0 1 1 0 1H11a.5.5 0 0 0-.5.5v7c0 .28.22.5.5.5h1.04a3 3 0 1 1 0 1H11a1.5 1.5 0 0 1-1.5-1.5v-3H7.96A3 3 0 0 1 5 13Z" />
+            </svg>
+          </div>
+          <h3>Hub-based projects in classic portal</h3>
+          <p>Hub-based projects remain accessible in the Foundry (classic) portal, while new platform investments focus on Foundry projects in the new portal.</p>
+          <p class="card-detail">
+            <a class="ext-link" href="https://learn.microsoft.com/en-us/azure/foundry-classic/what-is-foundry">
+              <span>Find hub-based projects in Foundry (classic)</span>
+              <svg class="icon icon-sm" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4a2 2 0 0 0-2 2v8c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2v-2.5a.5.5 0 0 1 1 0V14a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h2.5a.5.5 0 0 1 0 1H6Zm5-.5c0-.28.22-.5.5-.5h5c.28 0 .5.22.5.5v5a.5.5 0 0 1-1 0V4.7l-4.15 4.15a.5.5 0 0 1-.7-.7L15.29 4H11.5a.5.5 0 0 1-.5-.5Z" /></svg>
+            </a>
+          </p>
+        </article>
+      </div>
+      <div class="code-panel migration-diff">
+        <div class="code-label">
+          <span>Developer stack shift · Illustrative summary</span>
+          <span class="code-badge">Agents v2</span>
+        </div>
+        <pre><code><span class="tok-muted">Previous:</span> azure-ai-inference + azure-ai-generative + azure-ai-ml + AzureOpenAI()  -&gt; 5+ endpoints, monthly api-version
+<span class="tok-key">Current: </span> azure-ai-projects 2.x + OpenAI()                                       -&gt; 1 project endpoint, /openai/v1/, Responses API</code></pre>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-9" aria-labelledby="title-9">
+      <div class="slide-head">
+        <p class="eyebrow">09 · Related content</p>
+        <h2 id="title-9">Continue exploring on Microsoft Learn.</h2>
+      </div>
+      <div class="cards three related-cards">
+        <article class="surface-card">
+          <div class="card-head">
+            <svg class="icon icon-gradient" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M13.58 2.38a3 3 0 0 0-2.16 0L7.96 3.7A1.5 1.5 0 0 0 7 5.1v1.1a4 4 0 0 1 1.94.23l3.46 1.34A2.5 2.5 0 0 1 14 10.1v4.78c0 .2-.03.4-.07.6l3.1-1.2c.59-.22.97-.78.97-1.4V5.1a1.5 1.5 0 0 0-.96-1.4l-3.46-1.33Zm1.87 2.15a.5.5 0 1 1 .35.94l-2.76 1.06a1.5 1.5 0 0 1-1.08 0L9.2 5.47a.5.5 0 0 1 .35-.94l2.77 1.07a.5.5 0 0 0 .36 0l2.77-1.07ZM6.42 7.38a3 3 0 0 1 2.16 0l3.46 1.33c.58.22.96.78.96 1.4v4.78a1.5 1.5 0 0 1-.96 1.4l-3.46 1.33a3 3 0 0 1-2.16 0l-3.46-1.33a1.5 1.5 0 0 1-.96-1.4V10.1c0-.62.38-1.18.96-1.4l3.46-1.33Zm4.67 2.91a.5.5 0 0 0-.64-.28L7.5 11.14 4.55 10a.5.5 0 1 0-.35.93L7 12.02v2.49a.5.5 0 0 0 1 0V12l2.8-1.07a.5.5 0 0 0 .3-.65Z" />
+            </svg>
+            <h3>Platform &amp; architecture</h3>
+          </div>
+          <ul class="link-list">
+            <li><a class="ext-link" href="https://learn.microsoft.com/en-us/azure/foundry/concepts/architecture"><span>Microsoft Foundry architecture</span><svg class="icon icon-sm" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4a2 2 0 0 0-2 2v8c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2v-2.5a.5.5 0 0 1 1 0V14a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h2.5a.5.5 0 0 1 0 1H6Zm5-.5c0-.28.22-.5.5-.5h5c.28 0 .5.22.5.5v5a.5.5 0 0 1-1 0V4.7l-4.15 4.15a.5.5 0 0 1-.7-.7L15.29 4H11.5a.5.5 0 0 1-.5-.5Z" /></svg></a></li>
+            <li><a class="ext-link" href="https://learn.microsoft.com/en-us/azure/foundry/concepts/capabilities"><span>Product and capability map</span><svg class="icon icon-sm" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4a2 2 0 0 0-2 2v8c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2v-2.5a.5.5 0 0 1 1 0V14a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h2.5a.5.5 0 0 1 0 1H6Zm5-.5c0-.28.22-.5.5-.5h5c.28 0 .5.22.5.5v5a.5.5 0 0 1-1 0V4.7l-4.15 4.15a.5.5 0 0 1-.7-.7L15.29 4H11.5a.5.5 0 0 1-.5-.5Z" /></svg></a></li>
+            <li><a class="ext-link" href="https://learn.microsoft.com/en-us/azure/foundry/concepts/capability-reference"><span>Capability reference</span><svg class="icon icon-sm" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4a2 2 0 0 0-2 2v8c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2v-2.5a.5.5 0 0 1 1 0V14a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h2.5a.5.5 0 0 1 0 1H6Zm5-.5c0-.28.22-.5.5-.5h5c.28 0 .5.22.5.5v5a.5.5 0 0 1-1 0V4.7l-4.15 4.15a.5.5 0 0 1-.7-.7L15.29 4H11.5a.5.5 0 0 1-.5-.5Z" /></svg></a></li>
+            <li><a class="ext-link" href="https://learn.microsoft.com/en-us/azure/foundry/concepts/general-availability"><span>Portal general availability overview</span><svg class="icon icon-sm" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4a2 2 0 0 0-2 2v8c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2v-2.5a.5.5 0 0 1 1 0V14a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h2.5a.5.5 0 0 1 0 1H6Zm5-.5c0-.28.22-.5.5-.5h5c.28 0 .5.22.5.5v5a.5.5 0 0 1-1 0V4.7l-4.15 4.15a.5.5 0 0 1-.7-.7L15.29 4H11.5a.5.5 0 0 1-.5-.5Z" /></svg></a></li>
+          </ul>
+        </article>
+        <article class="surface-card">
+          <div class="card-head">
+            <svg class="icon icon-gradient" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12.54 4.3c.32-.25.64-.44.93-.57.09 2.13 1.13 3.73 2.13 5.14l.27.38c1.08 1.52 2.01 2.82 2.11 4.54a6.86 6.86 0 0 1-1.33 4.83 5.43 5.43 0 0 1-4.4 1.88c-2.06 0-3.61-.53-4.7-1.42a5.83 5.83 0 0 1-1.98-3.87 5.56 5.56 0 0 1 .86-4l.32.6a2.2 2.2 0 0 0 2.9.96c1.3-.62 1.58-2.21 1.17-3.33a3.94 3.94 0 0 1-.11-2.7 5.32 5.32 0 0 1 1.83-2.45ZM6.16 9.31h-.01l-.01.02a1.94 1.94 0 0 0-.13.1c-.07.07-.18.16-.3.3-.24.24-.55.62-.83 1.12a7.06 7.06 0 0 0-.8 4.55c.27 2 1.1 3.67 2.53 4.83C8.02 21.4 9.94 22 12.25 22c2.39 0 4.3-.9 5.55-2.43a8.35 8.35 0 0 0 1.68-5.86c-.13-2.18-1.31-3.83-2.36-5.29l-.3-.42C15.68 6.4 14.78 4.9 15 2.83a.75.75 0 0 0-.75-.83c-.38 0-.82.12-1.24.3a6.82 6.82 0 0 0-3.72 3.96c-.49 1.4-.24 2.73.12 3.7.24.64-.02 1.27-.4 1.46a.7.7 0 0 1-.93-.31l-.81-1.54a.75.75 0 0 0-1.11-.25Z" />
+            </svg>
+            <h3>Agents, models &amp; updates</h3>
+          </div>
+          <ul class="link-list">
+            <li><a class="ext-link" href="https://learn.microsoft.com/en-us/azure/foundry/agents/overview"><span>What is Foundry Agent Service?</span><svg class="icon icon-sm" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4a2 2 0 0 0-2 2v8c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2v-2.5a.5.5 0 0 1 1 0V14a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h2.5a.5.5 0 0 1 0 1H6Zm5-.5c0-.28.22-.5.5-.5h5c.28 0 .5.22.5.5v5a.5.5 0 0 1-1 0V4.7l-4.15 4.15a.5.5 0 0 1-.7-.7L15.29 4H11.5a.5.5 0 0 1-.5-.5Z" /></svg></a></li>
+            <li><a class="ext-link" href="https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/development-lifecycle"><span>Agent development lifecycle</span><svg class="icon icon-sm" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4a2 2 0 0 0-2 2v8c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2v-2.5a.5.5 0 0 1 1 0V14a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h2.5a.5.5 0 0 1 0 1H6Zm5-.5c0-.28.22-.5.5-.5h5c.28 0 .5.22.5.5v5a.5.5 0 0 1-1 0V4.7l-4.15 4.15a.5.5 0 0 1-.7-.7L15.29 4H11.5a.5.5 0 0 1-.5-.5Z" /></svg></a></li>
+            <li><a class="ext-link" href="https://learn.microsoft.com/en-us/azure/foundry/concepts/foundry-models-overview"><span>Foundry Models</span><svg class="icon icon-sm" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4a2 2 0 0 0-2 2v8c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2v-2.5a.5.5 0 0 1 1 0V14a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h2.5a.5.5 0 0 1 0 1H6Zm5-.5c0-.28.22-.5.5-.5h5c.28 0 .5.22.5.5v5a.5.5 0 0 1-1 0V4.7l-4.15 4.15a.5.5 0 0 1-.7-.7L15.29 4H11.5a.5.5 0 0 1-.5-.5Z" /></svg></a></li>
+            <li><a class="ext-link" href="https://learn.microsoft.com/en-us/azure/foundry/whats-new-foundry"><span>What's new in Microsoft Foundry</span><svg class="icon icon-sm" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4a2 2 0 0 0-2 2v8c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2v-2.5a.5.5 0 0 1 1 0V14a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h2.5a.5.5 0 0 1 0 1H6Zm5-.5c0-.28.22-.5.5-.5h5c.28 0 .5.22.5.5v5a.5.5 0 0 1-1 0V4.7l-4.15 4.15a.5.5 0 0 1-.7-.7L15.29 4H11.5a.5.5 0 0 1-.5-.5Z" /></svg></a></li>
+          </ul>
+        </article>
+        <article class="surface-card">
+          <div class="card-head">
+            <svg class="icon icon-gradient" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M1 8a4 4 0 0 1 4-4h6a4 4 0 0 1 0 8H9.75a.75.75 0 0 1 0-1.5H11a2.5 2.5 0 0 0 0-5H5a2.5 2.5 0 0 0-.74 4.89c-.15.47-.25.97-.26 1.48A4 4 0 0 1 1 8Zm15 .13c-.01.51-.1 1.01-.26 1.48A2.5 2.5 0 0 1 15 14.5H9a2.5 2.5 0 0 1 0-5h1.25a.75.75 0 0 0 0-1.5H9a4 4 0 1 0 0 8h6a4 4 0 0 0 1-7.87Z" />
+            </svg>
+            <h3>Upgrading &amp; classic portal</h3>
+          </div>
+          <ul class="link-list">
+            <li><a class="ext-link" href="https://learn.microsoft.com/en-us/azure/foundry/how-to/upgrade-azure-openai"><span>Upgrade your Azure OpenAI resource</span><svg class="icon icon-sm" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4a2 2 0 0 0-2 2v8c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2v-2.5a.5.5 0 0 1 1 0V14a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h2.5a.5.5 0 0 1 0 1H6Zm5-.5c0-.28.22-.5.5-.5h5c.28 0 .5.22.5.5v5a.5.5 0 0 1-1 0V4.7l-4.15 4.15a.5.5 0 0 1-.7-.7L15.29 4H11.5a.5.5 0 0 1-.5-.5Z" /></svg></a></li>
+            <li><a class="ext-link" href="https://learn.microsoft.com/en-us/azure/foundry-classic/what-is-foundry"><span>Find hub-based projects in classic</span><svg class="icon icon-sm" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4a2 2 0 0 0-2 2v8c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2v-2.5a.5.5 0 0 1 1 0V14a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h2.5a.5.5 0 0 1 0 1H6Zm5-.5c0-.28.22-.5.5-.5h5c.28 0 .5.22.5.5v5a.5.5 0 0 1-1 0V4.7l-4.15 4.15a.5.5 0 0 1-.7-.7L15.29 4H11.5a.5.5 0 0 1-.5-.5Z" /></svg></a></li>
+            <li><a class="ext-link" href="https://learn.microsoft.com/en-us/azure/foundry/how-to/navigate-from-classic"><span>Navigate from classic to the new experience</span><svg class="icon icon-sm" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4a2 2 0 0 0-2 2v8c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2v-2.5a.5.5 0 0 1 1 0V14a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h2.5a.5.5 0 0 1 0 1H6Zm5-.5c0-.28.22-.5.5-.5h5c.28 0 .5.22.5.5v5a.5.5 0 0 1-1 0V4.7l-4.15 4.15a.5.5 0 0 1-.7-.7L15.29 4H11.5a.5.5 0 0 1-.5-.5Z" /></svg></a></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="slide closing dot-grid" id="slide-10" aria-labelledby="title-10">
+      <div class="slide-head">
+        <p class="eyebrow">10 · Take it with you</p>
+        <h2 id="title-10">One Foundry resource.<br>Five developer surfaces.<br><span class="gradient-text">Built for agents at enterprise scale.</span></h2>
+      </div>
+      <div class="editorial-grid cols-3 takeaways">
+        <article class="editorial-item">
+          <span class="step-index">01</span>
+          <p>Unify agents, 10,000+ models, toolboxes, observability, and RBAC under one Azure resource namespace.</p>
+        </article>
+        <article class="editorial-item">
+          <span class="step-index">02</span>
+          <p>Combine portal prototyping with SDKs, <code>azd</code>, VS Code, and coding agents/MCP as your project grows from declarative to full code.</p>
+        </article>
+        <article class="editorial-item">
+          <span class="step-index">03</span>
+          <p>Target the unified stack: Responses API (Agents v2), <code>/openai/v1/</code> routes, and <code>azure-ai-projects</code> 2.x + <code>OpenAI()</code>.</p>
+        </article>
+      </div>
+      <div class="sources-card">
+        <h3>Get started &amp; primary source</h3>
+        <div class="source-links">
+          <a class="pill-btn pill-primary" href="https://ai.azure.com">Open the Foundry portal</a>
+          <a class="pill-btn pill-outline" href="https://azure.microsoft.com/pricing/purchase-options/azure-account">Get an Azure account</a>
+          <a class="ext-link" href="https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry">
+            <span>Microsoft Learn: What is Microsoft Foundry?</span>
+            <svg class="icon icon-sm" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4a2 2 0 0 0-2 2v8c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2v-2.5a.5.5 0 0 1 1 0V14a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h2.5a.5.5 0 0 1 0 1H6Zm5-.5c0-.28.22-.5.5-.5h5c.28 0 .5.22.5.5v5a.5.5 0 0 1-1 0V4.7l-4.15 4.15a.5.5 0 0 1-.7-.7L15.29 4H11.5a.5.5 0 0 1-.5-.5Z" /></svg>
+          </a>
+        </div>
+        <p>Based on Microsoft Learn ("What is Microsoft Foundry?", updated 03 December 2026; accessed 08 December 2026). Preview status is noted where indicated in the source documentation.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="controls" aria-label="Presentation controls" hidden>
+    <span class="footer-label">Microsoft Foundry · Platform overview</span>
+    <div class="navigation">
+      <button id="previous" type="button" aria-label="Previous slide" aria-controls="deck">
+        <svg class="icon icon-prev" viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M7.65 4.15c.2-.2.5-.2.7 0l5.49 5.46c.21.22.21.57 0 .78l-5.49 5.46a.5.5 0 0 1-.7-.7L12.8 10 7.65 4.85a.5.5 0 0 1 0-.7Z" />
+        </svg>
+      </button>
+      <output id="slide-counter" aria-live="polite" aria-atomic="true"></output>
+      <button id="next" type="button" aria-label="Next slide" aria-controls="deck">
+        <svg class="icon" viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M7.65 4.15c.2-.2.5-.2.7 0l5.49 5.46c.21.22.21.57 0 .78l-5.49 5.46a.5.5 0 0 1-.7-.7L12.8 10 7.65 4.85a.5.5 0 0 1 0-.7Z" />
+        </svg>
+      </button>
+    </div>
+    <span class="keyboard-hint">Arrow keys · Home / End</span>
+    <progress id="progress" max="10" value="1" aria-label="Presentation progress"></progress>
+  </footer>
+</body>
+</html>

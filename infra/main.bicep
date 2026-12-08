@@ -9,6 +9,8 @@
 //       agents, data, and connections live, and they are the unit used for
 //       access control, data isolation, and cost tracking.
 //    3. Model deployments and Foundry User access for the caller and project.
+//    4. A Log Analytics workspace, workspace-based Application Insights,
+//       monitoring RBAC, and a Foundry project tracing connection.
 //
 //  HOW TO READ THIS FILE (it is intentionally a teaching template)
 //    • Lines WITHOUT "//" in front of them are ACTIVE — they are deployed.
@@ -98,6 +100,49 @@ param versionUpgradeOption string
 ])
 @description('How the model router balances answer quality and cost.')
 param routerMode string
+
+// Log Analytics workspace backing Application Insights (4–63 chars).
+@minLength(4)
+@maxLength(63)
+@description('Log Analytics workspace name for Application Insights telemetry.')
+param logAnalyticsWorkspaceName string = take('log-${workloadName}-${uniqueString(resourceGroup().id)}', 63)
+
+@minLength(1)
+@description('Application Insights component name connected to the Foundry project.')
+param applicationInsightsName string = 'appi-${workloadName}-${uniqueString(resourceGroup().id)}'
+
+@minLength(3)
+@maxLength(128)
+@description('Name of the Application Insights connection on the Foundry project.')
+param applicationInsightsConnectionName string = 'appi-${workloadName}'
+
+// ProjectManagedIdentity disables local auth on Application Insights and uses
+// Microsoft Entra ID via the project managed identity (requires Monitoring
+// Metrics Publisher). ApiKey stores the connection string on the connection.
+@allowed([
+  'ProjectManagedIdentity'
+  'ApiKey'
+])
+@description('Authentication type for the Foundry Application Insights connection.')
+param appInsightsAuthType string
+
+// PerGB2018 includes 31 days of retention at no extra retention charge.
+// Setting 90 days matches the Foundry portal Traces history window.
+@minValue(30)
+@maxValue(730)
+@description('Number of days to retain logs in the Log Analytics workspace.')
+param logRetentionInDays int
+
+// Daily cap in GB to guard against runaway trace volume (-1 = unlimited).
+@minValue(-1)
+@description('Daily ingestion cap in GB for the Log Analytics workspace (-1 for unlimited).')
+param logDailyQuotaGb int
+
+@description('Share the Application Insights connection with all users who have access to the project.')
+param shareAppInsightsConnection bool
+
+@description('Also grant monitoring read roles (and write role in Entra mode) to callerObjectId.')
+param grantCallerMonitoringRoles bool
 
 // ---- OPTIONAL parameters (not configured — uncomment to use) ----------------
 
@@ -386,6 +431,28 @@ module access './modules/role-assignments.bicep' = {
 }
 
 // =============================================================================
+//  OBSERVABILITY: Log Analytics, Application Insights, and project connection
+// =============================================================================
+module observability './modules/application-insights.bicep' = {
+  name: 'application-insights'
+  params: {
+    accountName: foundry.name
+    projectName: project.name
+    projectPrincipalId: project.identity.principalId
+    callerObjectId: callerObjectId
+    location: location
+    logAnalyticsWorkspaceName: logAnalyticsWorkspaceName
+    applicationInsightsName: applicationInsightsName
+    connectionName: applicationInsightsConnectionName
+    authType: appInsightsAuthType
+    retentionInDays: logRetentionInDays
+    dailyQuotaGb: logDailyQuotaGb
+    isSharedToAll: shareAppInsightsConnection
+    grantCallerMonitoringRoles: grantCallerMonitoringRoles
+  }
+}
+
+// =============================================================================
 //  OUTPUTS  (values printed after deployment)
 // =============================================================================
 
@@ -405,3 +472,9 @@ output AZURE_FOUNDRY_PROJECT_NAME string = project.name
 // The account's system-assigned identity principal ID — use it when granting
 // the account access to other resources (Storage, Key Vault, Search, …).
 output AZURE_FOUNDRY_PRINCIPAL_ID string = foundry.identity.principalId
+
+// Observability resources and Foundry tracing connection.
+output AZURE_LOG_ANALYTICS_WORKSPACE_NAME string = observability.outputs.logAnalyticsWorkspaceName
+output AZURE_APPLICATION_INSIGHTS_NAME string = observability.outputs.applicationInsightsName
+output AZURE_FOUNDRY_APPINSIGHTS_CONNECTION_NAME string = observability.outputs.connectionName
+output APPLICATIONINSIGHTS_CONNECTION_STRING string = observability.outputs.connectionString

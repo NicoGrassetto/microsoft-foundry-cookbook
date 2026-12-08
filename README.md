@@ -30,6 +30,16 @@ Foundry User role on the account. Model versions are configured to upgrade
 when their current version expires; update the parameter file after an upgrade
 before redeploying. The service's default safety settings apply.
 
+The template also deploys a Log Analytics workspace (`PerGB2018`, 90-day
+retention, 1 GB/day ingestion cap) and a workspace-based Application Insights
+component connected to `proj-cookbook`. Trace ingestion uses Microsoft Entra ID
+(`ProjectManagedIdentity` with local auth disabled on Application Insights):
+both the project identity and the signed-in user receive `Monitoring Metrics
+Publisher`, `Log Analytics Reader`, and `Privileged Monitoring Data Reader` on
+Application Insights. For hosted agents, also assign `Monitoring Metrics
+Publisher` to each agent's identity. Retention beyond 31 days incurs extra
+Azure Monitor retention charges.
+
 ### Deploy
 
 You need the Azure CLI with Bicep, an Azure subscription with quota for the

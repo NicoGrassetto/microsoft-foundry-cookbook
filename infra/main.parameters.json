@@ -23,6 +23,21 @@
     "routerMode": {
       "value": "quality"
     },
+    "appInsightsAuthType": {
+      "value": "ProjectManagedIdentity"
+    },
+    "logRetentionInDays": {
+      "value": 90
+    },
+    "logDailyQuotaGb": {
+      "value": 1
+    },
+    "shareAppInsightsConnection": {
+      "value": true
+    },
+    "grantCallerMonitoringRoles": {
+      "value": true
+    },
     "modelDeployments": {
       "value": [
         {
