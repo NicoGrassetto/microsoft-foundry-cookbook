@@ -1,5 +1,15 @@
 # Repository instructions
 
+## Locked files
+
+- Read `.github/locked-files.json` before creating, editing, renaming, or
+  deleting any file in this repository.
+- Never modify, overwrite, rename, delete, or otherwise touch any file or path
+  pattern listed in `lockedFiles` inside `.github/locked-files.json`.
+- Do not edit `.github/locked-files.json` to bypass a lock. If a task requires
+  changing a locked file, stop, tell the user which locked file blocks the
+  change, and wait for the user to unlock it.
+
 ## HTML decks
 
 - Use the `create-html-deck` skill in `.github/skills/create-html-deck/SKILL.md`

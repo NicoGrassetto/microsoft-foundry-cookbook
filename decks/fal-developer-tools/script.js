@@ -4,6 +4,8 @@ const previous = document.querySelector("#previous");
 const next = document.querySelector("#next");
 const counter = document.querySelector("#slide-counter");
 const progress = document.querySelector("#progress");
+const osTabs = Array.from(document.querySelectorAll(".os-tab"));
+const cmdPanels = Array.from(document.querySelectorAll(".cmd-panel"));
 let current = 0;
 
 function showSlide(index, moveFocus = false) {
@@ -19,7 +21,7 @@ function showSlide(index, moveFocus = false) {
 
   previous.disabled = current === 0;
   next.disabled = current === slides.length - 1;
-  counter.textContent = `${String(current + 1).padStart(2, "0")} / ${slides.length}`;
+  counter.textContent = `${String(current + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
   progress.max = slides.length;
   progress.value = current + 1;
 
@@ -44,6 +46,19 @@ function navigate(index, moveFocus = false) {
     showSlide(target, moveFocus);
   }
 }
+
+function selectOs(os) {
+  osTabs.forEach((tab) => {
+    tab.setAttribute("aria-selected", String(tab.dataset.os === os));
+  });
+  cmdPanels.forEach((panel) => {
+    panel.hidden = panel.id !== `cmd-${os}`;
+  });
+}
+
+osTabs.forEach((tab) => {
+  tab.addEventListener("click", () => selectOs(tab.dataset.os));
+});
 
 previous.addEventListener("click", () => navigate(current - 1));
 next.addEventListener("click", () => navigate(current + 1));
@@ -85,4 +100,5 @@ document.addEventListener("keydown", (event) => {
 
 document.body.classList.add("presenting");
 controls.hidden = false;
+selectOs("macos");
 slideFromHash();
